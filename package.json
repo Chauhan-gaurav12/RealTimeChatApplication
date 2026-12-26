@@ -1,0 +1,24 @@
+{
+  "name": "smokerx-private-chat",
+  "version": "1.0.0",
+  "description": "smokerX private chat - Modern, secure, responsive 1-to-1 real-time chat with expiring shareable links and ephemeral media",
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend",
+    "test:backend": "npm run test --prefix backend",
+    "generate:pdf": "python generate_pdf_guide.py"
+  },
+  "keywords": [
+    "chat",
+    "socketio",
+    "react",
+    "express",
+    "mongodb",
+    "real-time",
+    "ephemeral",
+    "privacy"
+  ],
+  "author": "Gaurav Rajput",
+  "license": "MIT"
+}
