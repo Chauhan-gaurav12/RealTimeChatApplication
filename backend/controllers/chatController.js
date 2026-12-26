@@ -54,11 +54,27 @@ const deleteStoredMedia = async (media) => {
 // --------------------------------------------------
 
 const getBaseDomain = () => {
-  if (process.env.NODE_ENV === 'production') {
-    return process.env.PRODUCTION_DOMAIN || 'https://SmokerX.com';
-  }
+  const isProduction = process.env.NODE_ENV === 'production';
 
-  return process.env.APP_URL || 'http://localhost:5173';
+  const fallback = isProduction
+    ? 'https://smokerx.vercel.app'
+    : 'http://localhost:5173';
+
+  const configuredDomain = isProduction
+    ? process.env.PRODUCTION_DOMAIN
+    : process.env.APP_URL;
+
+  const domains = (configuredDomain || fallback)
+    .split(',')
+    .map(domain => domain.trim())
+    .filter(Boolean);
+
+  // In production, never use localhost as the frontend URL.
+  const selectedDomain = isProduction
+    ? domains.find(domain => !/localhost|127\.0\.0\.1/i.test(domain))
+    : domains[0];
+
+  return (selectedDomain || fallback).replace(/\/+$/, '');
 };
 
 // --------------------------------------------------
