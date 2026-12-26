@@ -139,7 +139,7 @@ export const uploadMedia = async (req, res) => {
       fileSize: req.file.size,
 
       // Empty because file is stored on Cloudinary
-      storagePath: '',
+      storagePath: null,
 
       cloudinaryPublicId: uploadedFile.public_id,
       cloudinaryResourceType: uploadedFile.resource_type,

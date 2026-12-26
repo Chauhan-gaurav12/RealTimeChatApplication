@@ -34,7 +34,7 @@ const mediaSchema = new mongoose.Schema(
     },
     storagePath: {
       type: String,
-      required: true,
+      default:null,
     },
     cloudinaryPublicId: {
   type: String,
